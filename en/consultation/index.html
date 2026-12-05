@@ -27,7 +27,7 @@
     <main id="main"><section class="page-heading wrap"><h1>Discuss your essay</h1><p class="lede">Tell us where you are in the process. We’ll use that to show the most relevant next step for a free first consultation.</p></section>
     <section class="wrap consultation-layout" data-consultation>
         <div class="consultation-form">
-          <form id="intake" hidden>
+          <p class="small" role="note">Design preview. The enquiry and message controls are inactive.</p><fieldset class="preview-controls" disabled aria-label="Consultation preview">
             <div class="form-grid">
               <div><label for="role">Who is enquiring?</label><select id="role" name="role"><option value="student">Student</option><option value="parent">Parent or guardian</option><option value="teacher">Teacher or adviser</option></select></div>
               <div><label for="stage">Where are you now?</label><select id="stage" name="stage"><option value="exploring">Exploring the contest</option><option value="question">Choosing a question</option><option value="draft">I have an outline or draft</option><option value="submission">Preparing to submit</option><option value="interview">Invited to interview</option></select></div>
@@ -44,7 +44,7 @@
             <div id="reply-panel">
               <label for="email">Email for the reply</label>
               <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-              <p id="reply-help" class="small">Preview only. Use a sample address. The form checks your entry locally and sends nothing.</p>
+              <p id="reply-help" class="small">Email fields and enquiry delivery are inactive in this preview.</p>
               <button class="action primary" type="submit">Preview reply request</button>
             </div>
             <div id="copy-panel" hidden>
@@ -53,8 +53,7 @@
               <div class="actions"><button type="button" id="copy-message" class="action primary">Copy message</button><button type="button" id="refresh-message" class="action outline">Refresh from answers</button></div>
             </div>
             <p class="form-status" id="form-status" role="status"></p>
-          </form>
-          <noscript><p>Enable JavaScript to try the consultation preview. You can still <a href="../../en/services/index.html">compare the coaching offers</a>.</p></noscript>
+          </fieldset>
         </div>
         <aside class="contact-note">
             <p class="eyebrow">Suggested next step</p><h2 id="recommendation" aria-live="polite">Try a practice question</h2>

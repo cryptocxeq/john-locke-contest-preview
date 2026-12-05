@@ -207,3 +207,6 @@ input[type="radio"] { accent-color: var(--green); margin: 0; }
     .fact-list div, .form-grid { grid-template-columns: 1fr; gap: .25rem; }
     .form-grid { gap: .8rem; }
 }
+
+.preview-controls{border:0;margin:0;padding:0;min-inline-size:0}
+.preview-controls :disabled{cursor:default}
