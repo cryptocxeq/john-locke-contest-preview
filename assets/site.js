@@ -28,17 +28,22 @@ if (directory) {
     const filter = directory.querySelector("select");
     const count = directory.querySelector("#subject-count");
     const subjects = [...document.querySelectorAll("[data-subject]")];
+    const subjectLinks = document.querySelectorAll("[data-subject-link]");
     const update = () => {
-        for (const subject of subjects) subject.hidden = Boolean(filter.value && subject.dataset.subject !== filter.value);
+        for (const subject of subjects) {
+            subject.hidden = Boolean(filter.value && subject.dataset.subject !== filter.value);
+        }
+        for (const link of subjectLinks) {
+            if (link.dataset.subjectLink === filter.value) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        }
         count.textContent = filter.value ? "1 subject" : `${subjects.length} subjects`;
     };
     const matchAnchor = () => {
-        const anchor = window.location.hash.slice(1);
-        if (subjects.some((subject) => subject.id === anchor)) {
-            filter.value = anchor;
-            update();
-            document.getElementById(anchor).scrollIntoView();
-        }
+        const target = subjects.find((subject) => `#${subject.id}` === window.location.hash);
+        filter.value = target?.id ?? "";
+        update();
+        target?.scrollIntoView();
     };
     directory.hidden = false;
     filter.addEventListener("change", () => {
@@ -52,5 +57,18 @@ if (directory) {
     });
     window.addEventListener("hashchange", matchAnchor);
     matchAnchor();
+}
+
+for (const checklist of document.querySelectorAll("[data-checklist]")) {
+    const items = [...checklist.querySelectorAll('input[type="checkbox"]')];
+    const status = checklist.querySelector(".check-progress");
+    const showProgress = () => {
+        const completed = items.filter((item) => item.checked).length;
+        status.textContent = `${completed} of ${items.length} steps checked`;
+    };
+    status.hidden = false;
+    checklist.addEventListener("change", showProgress);
+    window.addEventListener("pageshow", showProgress);
+    showProgress();
 }
 
