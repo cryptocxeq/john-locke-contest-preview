@@ -1,4 +1,4 @@
-/* Private copy workbench: browser-local drafts; supplied reference passages remain examples. */
+/* HIR copy workbench adapted for the John Locke page catalog and browser drafts. */
 (() => {
   'use strict';
   const shell = document.querySelector('#site-shell');
@@ -13,7 +13,10 @@
   const pageLabel = (slug, fallback) => findPage(slug)?.title || fallback;
   const pageUrl = slug => {
     const page = findPage(slug);
-    return page ? new URL(page.path, siteRoot) : null;
+    if (!page) return null;
+    const url = new URL(page.path, siteRoot);
+    if (query.get('review-test') === '1') url.searchParams.set('review-test', '1');
+    return url;
   };
   const fieldTitles = {
     Heading: '标题', Link: '链接', Button: '按钮', Label: '标签', Text: '正文',
@@ -21,7 +24,7 @@
   };
   const LOCALE = ZH ? '-zh-cn' : '';
   const KEY = (query.get('review-test')==='1'?'john-locke-copy-workbench-test-v1':'john-locke-copy-workbench-v1') + LOCALE;
-  const MODE = 'john-locke-copy-workbench-open' + LOCALE;
+  const MODE = 'john-locke-copy-workbench-open' + (query.get('review-test') === '1' ? '-test' : '') + LOCALE;
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   let draft = {version:1,site:'john-locke-essay-guide',edits:{},references:{},annotations:[]};
   let storageOK = true, enabled = false, selected = null, selectedRegion = null;
@@ -78,7 +81,10 @@
         <p id="copy-save-status" class="copy-status" role="status"></p>
         <div class="copy-small-actions"><button type="button" id="copy-restore">${localize("Restore published text", "恢复已发布文案")}</button><button type="button" id="copy-undo" hidden>${localize("Undo", "撤销")}</button></div>
         <details class="copy-original"><summary>${localize("Published text", "已发布文案")}</summary><p id="copy-original"></p></details>
-        <h3>Reference passages</h3>
+        <h3>${localize("Alternative copy", "参考文案")}</h3>
+        <label for="copy-filter">${localize("Filter reference passages", "筛选参考段落")}</label>
+        <input id="copy-filter" type="search">
+        <p id="copy-match-count" class="copy-help" aria-live="polite"></p>
         <div id="copy-alternatives"></div>
         <details class="copy-add-reference"><summary>${localize("Add your own reference passage", "添加自己的参考文案")}</summary>
           <label for="copy-reference-title">${localize("Reference label", "参考文案标题")}</label><input id="copy-reference-title" maxlength="250" placeholder="${localize("My alternative", "我的参考文案")}">
@@ -116,15 +122,10 @@
   function apply(field, value) {
     if (field.attribute) field.node.setAttribute(field.attribute,value);
     else field.node.textContent=field.prefix+value+field.suffix;
-    if (field.node.closest('h2') && field.region.id) {
-      const heading=field.node.closest('h2');
-      const link=shell.querySelector(`.page-index a[href="#${CSS.escape(field.region.id)}"]`);
-      if (link) link.textContent=heading.textContent.replace(/\.$/,'');
-    }
   }
   function valueFor(field) {
     const edit=draft.edits[field.id];
-    return showDraft && edit && edit.original===field.original ? edit.text : field.original;
+    return enabled && showDraft && edit && edit.original===field.original ? edit.text : field.original;
   }
   const ignored='script,style,textarea,select,option,svg,[aria-hidden="true"],[role="status"],.field-error,#enquiry-result,.scroll-hint';
   for (const region of shell.querySelectorAll('[data-copy-region]')) {
@@ -169,7 +170,7 @@
     $('copy-field').value=field.id;$('copy-text').value=valueFor(field);$('copy-text').disabled=!showDraft;
     $('copy-original').textContent=field.original;$('copy-restore').disabled=!own(draft.edits,field.id)||!showDraft;
     $('copy-save-status').textContent=!showDraft?localize("Published preview. Choose Show draft copy to resume editing.", "当前显示已发布文案。选择「查看草稿」继续编辑。"):draft.edits[field.id]&&draft.edits[field.id].original!==field.original?localize("This draft was made against older published text. Review it before importing a replacement.", "这处草稿对应旧版文案。请核对差异后再导入替换文本。"):localize("Autosaves in this browser · not published", "自动保存在当前浏览器 · 未发布");
-    renderAlternatives();if(focus)$('copy-text').focus();
+    $('copy-filter').value='';renderAlternatives();if(focus)$('copy-text').focus();
   }
   const mobile=matchMedia('(max-width: 780px)');
   function mobilePanel() {
@@ -178,40 +179,52 @@
     else{$('copy-panel').removeAttribute('role');$('copy-panel').removeAttribute('aria-modal');shell.inert=false;$('copy-toolbar').inert=false;}
   }
   function openRegion(region, field, focus=false) {
+    const list=regions.get(contextKey(region)).list;
+    if(!list.length)return;
     flush();returnFocus=region.querySelector('.copy-region-action')||document.activeElement;selectedRegion=region;
     $('copy-panel').hidden=false;document.body.classList.add('copy-panel-open');
     $('copy-panel-title').textContent=region.dataset.copyTitle;
     const select=$('copy-field');select.replaceChildren();
-    const list=regions.get(contextKey(region)).list;
     for(const item of list)select.add(new Option(localize(`${item.kind} · ${short(item.original)}`, `${fieldTitles[item.kind]} · ${short(item.original)}`),item.id));
     setField(field||list.find(f=>f.kind==='Heading')||list[0],focus);mobilePanel();
   }
   function closePanel() {
     flush();$('copy-panel').hidden=true;document.body.classList.remove('copy-panel-open');mobilePanel();
     if(selected)selected.node.classList.remove('copy-selected');
+    selected=null;selectedRegion=null;
     if(returnFocus?.isConnected && returnFocus!==document.body)returnFocus.focus();
   }
   function setMode(on) {
     if(!on){closePanel();window.dispatchEvent(new Event('john-locke-copy-exit'));}enabled=on;document.body.classList.toggle('copy-mode',on);
     $('copy-toolbar').hidden=!on;$('copy-launch').hidden=on;$('copy-launch').setAttribute('aria-expanded',String(on));
     try{sessionStorage.setItem(MODE,on?'1':'0');}catch{}
-    if(!on)$('copy-launch').focus();
+    for(const field of fields.values())apply(field,valueFor(field));
+    if(!on)$('copy-launch').focus({preventScroll:true});
   }
   function renderAlternatives() {
     if (!selected) return;
     const container = $('copy-alternatives');
     container.replaceChildren();
-    const references = draft.references[contextKey(selectedRegion)] || [];
-    for (const item of references) {
+    const filter = $('copy-filter').value.trim().toLocaleLowerCase();
+    const references = (draft.references[contextKey(selectedRegion)] || [])
+      .filter(item => (item.title+' '+item.text).toLocaleLowerCase().includes(filter));
+    const count = references.length;
+    $('copy-match-count').textContent = count
+      ? localize(`${count} reference passage${count===1?'':'s'}`, `${count} 段参考文案`)
+      : filter
+        ? localize("No reference passages match that filter.", "没有符合筛选条件的参考段落。")
+        : localize("Add a reference passage below to compare it with your copy.", "可在下方添加参考段落，以便比较文案。");
+    for (const [index, item] of references.entries()) {
       const card = document.createElement('details');
       card.className = 'copy-reference';
+      card.open = index === 0;
       const title = document.createElement('summary');
       title.textContent = item.title;
       const quote = document.createElement('blockquote');
       quote.textContent = item.text;
       const use = document.createElement('button');
       use.type = 'button';
-      use.textContent = 'Use this reference';
+      use.textContent = localize("Use this reference", "使用此参考文案");
       const fits = item.text.length <= $('copy-text').maxLength;
       use.disabled = !showDraft || !fits;
       if (!fits) use.title = 'Select a shorter excerpt for this passage.';
@@ -219,6 +232,7 @@
         $('copy-text').value = item.text;
         apply(selected, $('copy-text').value);
         flush();
+        $('copy-text').focus();
       };
       card.append(title, quote, use);
       if (item.url) {
@@ -232,16 +246,19 @@
       container.append(card);
     }
   }
-  $('copy-launch').onclick=()=>{setMode(true);const region=document.querySelector('[data-copy-region="opening"]');openRegion(region,null,true);};
+  function openEditor(focus) {
+    setMode(true);
+    openRegion(document.querySelector('[data-copy-region="opening"]'),null,focus);
+  }
+  $('copy-launch').onclick=()=>openEditor(true);
   $('copy-exit').onclick=()=>{
     setMode(false);
-    if (document.querySelector('script[data-assets]')) {
-      const url = new URL(location.href);
-      for (const flag of ['review', 'markup', 'edit', 'note']) url.searchParams.delete(flag);
-      location.replace(url.href);
-    }
+    const url = new URL(location.href);
+    for (const flag of ['review', 'markup', 'edit', 'note']) url.searchParams.delete(flag);
+    if (url.href !== location.href) history.replaceState(history.state, '', url.href);
   };
   $('copy-close').onclick=closePanel;
+  $('copy-filter').oninput=renderAlternatives;
   $('copy-field').onchange=event=>setField(fields.get(event.target.value),true);
   $('copy-text').addEventListener('input',()=>{if(!selected||!showDraft)return;apply(selected,$('copy-text').value);$('copy-save-status').textContent=localize("Saving draft…", "正在保存草稿…");clearTimeout(saveTimer);saveTimer=setTimeout(()=>{flush();$('copy-restore').disabled=!own(draft.edits,selected.id);},350);});
   $('copy-text').addEventListener('blur',flush);
@@ -267,7 +284,8 @@
   window.johnLockeCopyEditor=Object.freeze({snapshot(){flush();return structuredClone(draft);},setAnnotations(notes){const checked=validateNotes(notes);persist(data=>{data.annotations=checked;});},closePanel,setMode,notice,pageLabel,pageUrl});
   updateCount();
   let remembered=false;try{remembered=sessionStorage.getItem(MODE)==='1';}catch{}
-  if(query.get('edit')==='1' && query.get('markup')!=='1'){setMode(true);openRegion(document.querySelector('[data-copy-region="opening"]'));}
-  else if(remembered || query.get('markup')==='1' || query.get('review')==='1')setMode(true);
+  if(query.get('markup')==='1')setMode(true);
+  else if(query.get('review')==='1' || query.get('edit')==='1')openEditor(false);
+  else if(remembered)setMode(true);
   if(!storageOK)notice(localize("Existing browser draft could not be read. You can still edit and export a backup.", "无法读取浏览器中的原有草稿。仍可编辑并导出备份。"));
 })();

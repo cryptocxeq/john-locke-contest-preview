@@ -87,10 +87,6 @@ ol, ul { padding-inline-start: 1.5rem; }
 .action.primary { background: var(--primary); color: var(--surface); }
 .action.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .action.outline:hover { background: var(--wash); }
-.review-open { position: fixed; z-index: 5; inset-inline-start: 1rem; inset-block-end: 1rem; background: var(--paper); box-shadow: 0 2px 12px rgb(14 32 80 / .15); }
-.review-open:hover { background: var(--wash); }
-.copy-mode .review-open { display: none; }
-@media print { .review-open { display: none; } }
 .text-link { font-weight: 650; }
 .skip { position: fixed; z-index: 4; top: .25rem; left: .25rem; transform: translateY(-150%); padding: .4rem .8rem; background: var(--paper); }
 .skip:focus { transform: none; }
