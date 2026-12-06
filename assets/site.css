@@ -106,14 +106,14 @@ ol, ul { padding-inline-start: 1.5rem; }
 .hero-portrait {
     position: absolute;
     z-index: -2;
-    inset: 0 0 0 auto;
-    width: min(64%, 63rem);
+    inset: 0 max(4vw, calc((100% - 86rem) / 2)) 0 auto;
+    width: min(76%, 76rem);
     height: 100%;
     object-fit: cover;
-    object-position: center 16%;
-    mask-image: linear-gradient(90deg, transparent, #000 25%);
+    object-position: center 10%;
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 91%, transparent);
 }
-.hero-cover::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, var(--navy) 26%, rgb(14 32 80 / .95) 40%, rgb(14 32 80 / .8) 53%, rgb(14 32 80 / .26) 68%, transparent 85%); }
+.hero-cover::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, var(--navy) 24%, rgb(14 32 80 / .92) 40%, rgb(14 32 80 / .66) 52%, rgb(14 32 80 / .16) 65%, transparent 78%); }
 .hero-inner { display: flex; align-items: center; min-height: clamp(23rem, 35vw, 29rem); padding-block: clamp(1.9rem, 3.8vw, 3.4rem); }
 .hero-copy { width: min(57%, 36rem); }
 .hero h1 { color: var(--paper); font-size: clamp(2.75rem, 5vw, 4.2rem); line-height: 1.04; }
@@ -330,7 +330,7 @@ input[type="radio"] { accent-color: var(--primary); margin: 0; }
     .hero-cover { --portrait-height: clamp(7.75rem, 34vw, 10rem); padding-bottom: calc(var(--portrait-height) - 1.1rem); }
     .hero-inner { min-height: 0; padding-block: 1.5rem 1.25rem; }
     .hero-copy { width: 100%; }
-    .hero-portrait { inset: auto 0 0 auto; width: min(88%, 26rem); height: var(--portrait-height); object-position: center top; }
+    .hero-portrait { inset: auto 4% 0 auto; width: min(96%, 29rem); height: var(--portrait-height); object-position: center top; }
     .hero-cover::before { inset: auto 0 0; height: var(--portrait-height); background: linear-gradient(180deg, var(--navy), rgb(14 32 80 / .18) 67%, transparent), linear-gradient(90deg, var(--navy), transparent 69%); }
     .hero h1 { font-size: clamp(2.45rem, 9.8vw, 3.2rem); }
     .hero .lede { margin-top: .85rem; }
