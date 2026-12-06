@@ -26,8 +26,8 @@
 .copy-mode .review-overlay{display:block}
 .review-shape{stroke:var(--primary);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 rect.review-shape{fill:rgb(42 88 128 / .06)}
-.hero-cover .review-shape,.masthead .review-shape,.footer .review-shape{stroke:var(--blue-light);filter:drop-shadow(0 0 1px var(--navy))}
-.hero-cover rect.review-shape,.masthead rect.review-shape,.footer rect.review-shape{fill:rgb(147 189 224 / .09)}
+.hero .review-shape,.masthead .review-shape,.footer .review-shape{stroke:var(--blue-light);filter:drop-shadow(0 0 1px var(--navy))}
+.hero rect.review-shape,.masthead rect.review-shape,.footer rect.review-shape{fill:rgb(147 189 224 / .09)}
 .review-done{opacity:.5;stroke-dasharray:6 4}
 .review-pin{display:none;position:absolute;transform:translate(-50%,-50%);z-index:6;width:36px;height:36px;border:2px solid var(--primary);border-radius:50%;background:var(--paper);color:var(--primary);font:600 .875rem/1 var(--sans);cursor:pointer}
 .copy-mode .review-pin{display:block}
