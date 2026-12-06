@@ -110,8 +110,7 @@ ol, ul { padding-inline-start: 1.5rem; }
     width: 78%;
     height: 100%;
     object-fit: cover;
-    object-position: center 28%;
-    filter: saturate(.82) contrast(1.05);
+    object-position: center 14%;
 }
 .hero-cover::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, var(--navy) 26%, rgb(14 32 80 / .95) 40%, rgb(14 32 80 / .8) 53%, rgb(14 32 80 / .26) 68%, transparent 85%); }
 .hero-inner { display: flex; align-items: center; min-height: clamp(26rem, 39vw, 35rem); padding-block: clamp(2.25rem, 5.5vw, 4.4rem); }
@@ -330,7 +329,7 @@ input[type="radio"] { accent-color: var(--primary); margin: 0; }
     .hero-cover { --portrait-height: clamp(7rem, 31vw, 10rem); padding-bottom: calc(var(--portrait-height) - 1.1rem); }
     .hero-inner { min-height: 0; padding-block: 1.65rem 1.45rem; }
     .hero-copy { width: 100%; }
-    .hero-portrait { inset: auto 0 0 auto; width: 100%; height: var(--portrait-height); object-position: center 17%; }
+    .hero-portrait { inset: auto 0 0 auto; width: 100%; height: var(--portrait-height); object-position: center top; }
     .hero-cover::before { inset: auto 0 0; height: var(--portrait-height); background: linear-gradient(180deg, var(--navy), rgb(14 32 80 / .18) 67%, transparent), linear-gradient(90deg, var(--navy), transparent 69%); }
     .hero h1 { font-size: clamp(2.45rem, 9.8vw, 3.2rem); }
     .hero .lede { margin-top: .85rem; }
