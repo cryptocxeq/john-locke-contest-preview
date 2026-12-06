@@ -102,11 +102,25 @@ ol, ul { padding-inline-start: 1.5rem; }
 .masthead .nav-action:hover { background: var(--blue-light); color: var(--navy); }
 .menu-button { font: 650 .9rem var(--sans); border: 1px solid var(--blue-light); border-radius: 2px; background: transparent; padding: .55rem .8rem; }
 .masthead :focus-visible, .footer :focus-visible { outline-color: var(--blue-light); }
-.hero-cover { position: relative; isolation: isolate; background: var(--navy); color: var(--paper); }
+.hero-cover {
+    --portrait-inset: max(4vw, calc((100% - 86rem) / 2));
+    position: relative;
+    isolation: isolate;
+    background: var(--navy);
+    color: var(--paper);
+}
+.hero-cover::after {
+    content: "";
+    position: absolute;
+    z-index: -3;
+    inset: 0 0 0 max(46%, calc(100% - var(--portrait-inset) - 23rem));
+    background: url("locke-room-extension.webp") right 24% / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent, #000 min(50%, 18rem));
+}
 .hero-portrait {
     position: absolute;
     z-index: -2;
-    inset: 0 max(4vw, calc((100% - 86rem) / 2)) 0 auto;
+    inset: 0 var(--portrait-inset) 0 auto;
     width: min(76%, 76rem);
     height: 100%;
     object-fit: cover;
@@ -328,6 +342,7 @@ input[type="radio"] { accent-color: var(--primary); margin: 0; }
     h1 { font-size: clamp(2.55rem, 9vw, 3.2rem); }
     .site-nav { align-items: flex-start; flex-direction: column; gap: .42rem; border-top: 1px solid var(--blue); }
     .hero-cover { --portrait-height: clamp(7.75rem, 34vw, 10rem); padding-bottom: calc(var(--portrait-height) - 1.1rem); }
+    .hero-cover::after { content: none; }
     .hero-inner { min-height: 0; padding-block: 1.5rem 1.25rem; }
     .hero-copy { width: 100%; }
     .hero-portrait { inset: auto 4% 0 auto; width: min(96%, 29rem); height: var(--portrait-height); object-position: center top; }
