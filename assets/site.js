@@ -43,7 +43,8 @@ if (directory) {
         reset.hidden = !target;
         if (moveFocus && heading) heading.focus({ preventScroll: true });
         if (moveFocus && location.hash === "#subject-directory") directory.querySelector("h2").focus({ preventScroll: true });
-        target?.scrollIntoView();
+        const comparison = moveFocus && location.hash === "#compare" ? document.querySelector("#compare") : null;
+        (target ?? comparison)?.scrollIntoView();
     };
     count.hidden = false;
     window.addEventListener("hashchange", () => update(true));
