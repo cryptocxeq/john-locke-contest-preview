@@ -54,11 +54,10 @@ body.copy-panel-open .copy-toolbar{inset-inline-end:440px}
 .copy-mode .copy-fragment{cursor:text}
 .copy-mode .copy-fragment:hover,.copy-selected{background:var(--wash);text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:4px}
 .copy-mode header.copy-region>.copy-region-action{inset-block-start:8px}
-.copy-mode .hero>.copy-region-action{inset-block-start:12px}
+.copy-mode .hero>.copy-region-action{inset-block-start:12px;inset-inline-end:12px}
+.copy-mode .hero-cover .copy-fragment:hover,.hero-cover .copy-selected{background:var(--primary);text-decoration-color:var(--blue-light)}
+.copy-mode .hero-action .copy-fragment:hover,.hero-action .copy-selected{background:var(--wash);text-decoration-color:var(--primary)}
 .copy-mode .guide-content>section,.copy-mode .page-heading{padding-block-start:3.5rem}
-.copy-panel-open .hero, .copy-panel-open .starting-points { grid-template-columns: minmax(0, 1fr); }
-.copy-panel-open .starting-points { grid-row: 2; }
-.copy-panel-open .starting-points a + a { border-inline-start: 0; border-top: 1px solid var(--rule); }
 .copy-panel-open .subject-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .copy-panel-open .mast-inner { flex-wrap: wrap; padding-block: .65rem; }
 .copy-panel-open .site-nav { gap: .5rem 1.1rem; }
