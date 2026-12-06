@@ -23,6 +23,55 @@ if (menu) {
     sync();
 }
 
+const sectionNav = document.querySelector("[data-section-nav]");
+if (sectionNav) {
+    const picker = sectionNav.querySelector("details");
+    const summary = picker.querySelector("summary");
+    const reading = sectionNav.querySelector("[data-section-current]");
+    const sections = [...sectionNav.querySelectorAll('a[href^="#"]')].map((link) => ({
+        link,
+        target: document.getElementById(link.hash.slice(1)),
+    })).filter(({ target }) => target);
+    let selected;
+    let frame;
+    const update = () => {
+        frame = undefined;
+        const threshold = sectionNav.getBoundingClientRect().bottom + 35;
+        const current = sections.findLast(({ target }) => target.getBoundingClientRect().top <= threshold) ?? sections[0];
+        if (selected === current) return;
+        selected?.link.removeAttribute("aria-current");
+        current.link.setAttribute("aria-current", "location");
+        reading.textContent = current.link.textContent;
+        reading.hidden = false;
+        selected = current;
+    };
+    const queueUpdate = () => {
+        if (frame === undefined) frame = requestAnimationFrame(update);
+    };
+    picker.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const target = sections.find((section) => section.link === link)?.target;
+        if (!target) return;
+        picker.open = false;
+        target.tabIndex = -1;
+        requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    });
+    picker.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && picker.open) {
+            picker.open = false;
+            summary.focus();
+        }
+    });
+    document.addEventListener("click", (event) => {
+        if (picker.open && !sectionNav.contains(event.target)) picker.open = false;
+    });
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("resize", queueUpdate);
+    window.addEventListener("hashchange", queueUpdate);
+    update();
+}
+
 const directory = document.querySelector("#subject-directory");
 if (directory) {
     const count = directory.querySelector("#subject-count");
@@ -66,5 +115,19 @@ for (const checklist of document.querySelectorAll("[data-checklist]")) {
     checklist.addEventListener("change", showProgress);
     window.addEventListener("pageshow", showProgress);
     showProgress();
+}
+
+if (document.querySelector(".consultation-prep") && !location.hash) {
+    const params = new URLSearchParams(location.search);
+    const stage = params.get("offer") ?? params.get("stage");
+    const target = document.getElementById("bring-" + stage);
+    if (target && target.matches(".consultation-prep article")) {
+        try {
+            history.replaceState(null, "", "#" + target.id);
+        } catch {
+            location.hash = target.id;
+        }
+        target.scrollIntoView();
+    }
 }
 
