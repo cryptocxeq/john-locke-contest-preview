@@ -103,7 +103,16 @@ ol, ul { padding-inline-start: 1.5rem; }
 .menu-button { font: 650 .9rem var(--sans); border: 1px solid var(--blue-light); border-radius: 2px; background: transparent; padding: .55rem .8rem; }
 .masthead :focus-visible, .footer :focus-visible { outline-color: var(--blue-light); }
 .hero-cover { position: relative; isolation: isolate; background: var(--navy); color: var(--paper); }
-.hero-portrait { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 78%; height: 100%; object-fit: cover; object-position: center 28%; }
+.hero-portrait {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 0 auto;
+    width: 78%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    filter: saturate(.22) sepia(.12) hue-rotate(170deg);
+}
 .hero-cover::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, var(--navy) 26%, rgb(14 32 80 / .95) 40%, rgb(14 32 80 / .8) 53%, rgb(14 32 80 / .26) 68%, transparent 85%); }
 .hero-inner { display: flex; align-items: center; min-height: clamp(26rem, 39vw, 35rem); padding-block: clamp(2.25rem, 5.5vw, 4.4rem); }
 .hero-copy { width: min(57%, 36rem); }
