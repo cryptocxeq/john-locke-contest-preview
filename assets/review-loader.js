@@ -5,7 +5,7 @@
   try {
     remembered = sessionStorage.getItem('john-locke-copy-workbench-open') === '1';
   } catch { }
-  if (!remembered && query.get('markup') !== '1' && query.get('edit') !== '1') return;
+  if (!remembered && !['review', 'markup', 'edit'].some(mode => query.get(mode) === '1')) return;
 
   const loader = document.currentScript;
   for (const asset of JSON.parse(loader.dataset.assets)) {

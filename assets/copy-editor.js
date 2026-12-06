@@ -237,7 +237,7 @@
     setMode(false);
     if (document.querySelector('script[data-assets]')) {
       const url = new URL(location.href);
-      for (const flag of ['markup', 'edit', 'note']) url.searchParams.delete(flag);
+      for (const flag of ['review', 'markup', 'edit', 'note']) url.searchParams.delete(flag);
       location.replace(url.href);
     }
   };
@@ -268,6 +268,6 @@
   updateCount();
   let remembered=false;try{remembered=sessionStorage.getItem(MODE)==='1';}catch{}
   if(query.get('edit')==='1' && query.get('markup')!=='1'){setMode(true);openRegion(document.querySelector('[data-copy-region="opening"]'));}
-  else if(remembered || query.get('markup')==='1')setMode(true);
+  else if(remembered || query.get('markup')==='1' || query.get('review')==='1')setMode(true);
   if(!storageOK)notice(localize("Existing browser draft could not be read. You can still edit and export a backup.", "无法读取浏览器中的原有草稿。仍可编辑并导出备份。"));
 })();
