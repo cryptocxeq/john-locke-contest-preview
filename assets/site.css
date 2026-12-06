@@ -107,16 +107,17 @@ ol, ul { padding-inline-start: 1.5rem; }
     position: absolute;
     z-index: -2;
     inset: 0 0 0 auto;
-    width: 78%;
+    width: min(64%, 63rem);
     height: 100%;
     object-fit: cover;
-    object-position: center 14%;
+    object-position: center 16%;
+    mask-image: linear-gradient(90deg, transparent, #000 25%);
 }
 .hero-cover::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, var(--navy) 26%, rgb(14 32 80 / .95) 40%, rgb(14 32 80 / .8) 53%, rgb(14 32 80 / .26) 68%, transparent 85%); }
-.hero-inner { display: flex; align-items: center; min-height: clamp(26rem, 39vw, 35rem); padding-block: clamp(2.25rem, 5.5vw, 4.4rem); }
+.hero-inner { display: flex; align-items: center; min-height: clamp(23rem, 35vw, 29rem); padding-block: clamp(1.9rem, 3.8vw, 3.4rem); }
 .hero-copy { width: min(57%, 36rem); }
-.hero h1 { color: var(--paper); font-size: clamp(2.75rem, 5.5vw, 4.65rem); line-height: 1.04; }
-.hero .lede { margin: 1.1rem 0 0; max-width: 27rem; color: var(--paper); }
+.hero h1 { color: var(--paper); font-size: clamp(2.75rem, 5vw, 4.2rem); line-height: 1.04; }
+.hero .lede { margin: 1rem 0 0; max-width: 30rem; color: var(--paper); text-wrap: pretty; }
 .cycle-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: .22rem .65rem; margin: 0 0 1.15rem; color: var(--inverse-muted); font-size: .9rem; }
 .cycle-status strong { border-inline-start: 2px solid var(--blue); padding-inline-start: .52rem; color: var(--paper); }
 .hero-actions { gap: .55rem 1.15rem; margin-top: 1.35rem; }
@@ -326,10 +327,10 @@ input[type="radio"] { accent-color: var(--primary); margin: 0; }
 @media (max-width: 610px) {
     h1 { font-size: clamp(2.55rem, 9vw, 3.2rem); }
     .site-nav { align-items: flex-start; flex-direction: column; gap: .42rem; border-top: 1px solid var(--blue); }
-    .hero-cover { --portrait-height: clamp(7rem, 31vw, 10rem); padding-bottom: calc(var(--portrait-height) - 1.1rem); }
-    .hero-inner { min-height: 0; padding-block: 1.65rem 1.45rem; }
+    .hero-cover { --portrait-height: clamp(7.75rem, 34vw, 10rem); padding-bottom: calc(var(--portrait-height) - 1.1rem); }
+    .hero-inner { min-height: 0; padding-block: 1.5rem 1.25rem; }
     .hero-copy { width: 100%; }
-    .hero-portrait { inset: auto 0 0 auto; width: 100%; height: var(--portrait-height); object-position: center top; }
+    .hero-portrait { inset: auto 0 0 auto; width: min(88%, 26rem); height: var(--portrait-height); object-position: center top; }
     .hero-cover::before { inset: auto 0 0; height: var(--portrait-height); background: linear-gradient(180deg, var(--navy), rgb(14 32 80 / .18) 67%, transparent), linear-gradient(90deg, var(--navy), transparent 69%); }
     .hero h1 { font-size: clamp(2.45rem, 9.8vw, 3.2rem); }
     .hero .lede { margin-top: .85rem; }
