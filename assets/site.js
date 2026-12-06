@@ -23,40 +23,35 @@ if (menu) {
     sync();
 }
 
-const directory = document.querySelector("#subject-filter");
+const directory = document.querySelector("#subject-directory");
 if (directory) {
-    const filter = directory.querySelector("select");
     const count = directory.querySelector("#subject-count");
-    const subjects = [...document.querySelectorAll("[data-subject]")];
-    const subjectLinks = document.querySelectorAll("[data-subject-link]");
-    const update = () => {
+    const reset = directory.querySelector("#all-subjects");
+    const subjects = [...directory.querySelectorAll("[data-subject]")];
+    const subjectLinks = directory.querySelectorAll("[data-subject-link]");
+    const update = (moveFocus = false) => {
+        const target = subjects.find((subject) => `#${subject.id}` === location.hash);
         for (const subject of subjects) {
-            subject.hidden = Boolean(filter.value && subject.dataset.subject !== filter.value);
+            subject.hidden = Boolean(target && subject !== target);
         }
         for (const link of subjectLinks) {
-            if (link.dataset.subjectLink === filter.value) link.setAttribute("aria-current", "location");
+            if (link.dataset.subjectLink === target?.id) link.setAttribute("aria-current", "location");
             else link.removeAttribute("aria-current");
         }
-        count.textContent = filter.value ? "1 subject" : `${subjects.length} subjects`;
-    };
-    const matchAnchor = () => {
-        const target = subjects.find((subject) => `#${subject.id}` === window.location.hash);
-        filter.value = target?.id ?? "";
-        update();
+        const heading = target?.querySelector("h3");
+        count.textContent = heading ? `Showing ${heading.textContent}` : `${subjects.length} subjects`;
+        reset.hidden = !target;
+        if (moveFocus && heading) heading.focus({ preventScroll: true });
+        if (moveFocus && location.hash === "#subject-directory") directory.querySelector("h2").focus({ preventScroll: true });
         target?.scrollIntoView();
     };
-    directory.hidden = false;
-    filter.addEventListener("change", () => {
-        update();
-        const base = window.location.href.split("#")[0];
-        try {
-            window.history.replaceState(null, "", filter.value ? `${base}#${filter.value}` : base);
-        } catch {
-            // The filter still works in offline browsers that restrict History on file URLs.
-        }
+    count.hidden = false;
+    window.addEventListener("hashchange", () => update(true));
+    directory.querySelector(".subject-nav").addEventListener("click", (event) => {
+        const current = event.target.closest('a[aria-current="location"]');
+        if (current && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) update(true);
     });
-    window.addEventListener("hashchange", matchAnchor);
-    matchAnchor();
+    update();
 }
 
 for (const checklist of document.querySelectorAll("[data-checklist]")) {

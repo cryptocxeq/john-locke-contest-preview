@@ -19,49 +19,42 @@
                 <span>John Locke<span class="brand-sub">Essay Prize Guide</span></span>
             </a>
             <button type="button" class="menu-button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
-            <nav id="site-navigation" class="site-nav" aria-label="Main navigation"><a href="../../en/subjects/index.html">Subjects</a><a href="../../en/dates-and-entry/index.html">Dates &amp; entry</a><a href="../../en/resources/index.html">Resources</a><a href="../../en/services/index.html">Services</a>
+            <nav id="site-navigation" class="site-nav" aria-label="Main navigation"><a href="../../en/contest/index.html">Contest</a><a href="../../en/subjects/index.html">Subjects</a><a href="../../en/dates-and-entry/index.html">Dates &amp; entry</a><a href="../../en/results/index.html">Results</a><a href="../../en/resources/index.html">Resources</a><a href="../../en/services/index.html">Services</a>
                 <a class="action outline nav-action" href="../../en/consultation/index.html" aria-current="page">Discuss your essay</a>
             </nav>
         </div>
     </header>
-    <main id="main"><section class="page-heading wrap"><h1>Discuss your essay</h1><p class="lede">Tell us where you are in the process. We’ll use that to show the most relevant next step for a free first consultation.</p></section>
-    <section class="wrap consultation-layout" data-consultation>
-        <div class="consultation-form">
-          <p class="small" role="note">Consultation requests are currently unavailable.</p><fieldset class="preview-controls" disabled aria-label="Consultation request">
-            <div class="form-grid">
-              <div><label for="role">Who is enquiring?</label><select id="role" name="role"><option value="student">Student</option><option value="parent">Parent or guardian</option><option value="teacher">Teacher or adviser</option></select></div>
-              <div><label for="stage">Where are you now?</label><select id="stage" name="stage"><option value="exploring">Exploring the contest</option><option value="question">Choosing a question</option><option value="draft">I have an outline or draft</option><option value="submission">Preparing to submit</option><option value="interview">Invited to interview</option></select></div>
-              <div><label for="goal">What would help?</label><select id="goal" name="goal"><option value="practice">Try a practice exercise</option><option value="planning">Plan the writing schedule</option></select></div>
-              <div id="deadline-field" hidden><label for="deadline">Deadline or interview date <span class="optional">(optional)</span></label><input type="date" id="deadline" name="deadline"></div>
-            </div>
-            <label for="details" id="details-label">What would you like to work on? <span class="optional">(optional)</span></label>
-            <textarea id="details" name="details" rows="3" maxlength="1500" placeholder="A subject, question or concern you’d like to discuss"></textarea>
-            <fieldset class="route-picker">
-              <legend>How would you like to follow up?</legend>
-              <label><input type="radio" name="delivery" value="reply" checked> Request a reply</label>
-              <label><input type="radio" name="delivery" value="copy"> Copy a message</label>
-            </fieldset>
-            <div id="reply-panel">
-              <label for="email">Email for the reply</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-              <p id="reply-help" class="small">Email enquiries are currently unavailable.</p>
-              <button class="action primary" type="submit">Request a reply</button>
-            </div>
-            <div id="copy-panel" hidden>
-              <label for="message">Your editable message</label>
-              <textarea id="message" name="message" rows="7"></textarea>
-              <div class="actions"><button type="button" id="copy-message" class="action primary">Copy message</button><button type="button" id="refresh-message" class="action outline">Refresh from answers</button></div>
-            </div>
-            <p class="form-status" id="form-status" role="status"></p>
-          </fieldset>
+    <main id="main" tabindex="-1"><nav class="wrap breadcrumbs" aria-label="Breadcrumb"><a href="../../en/index.html">Home</a> <span aria-hidden="true">/</span>  <span aria-current="page">Discuss your essay</span></nav><section class="page-heading wrap"><h1>Discuss your essay</h1><p class="lede">Use the stage you are at to prepare for a free first consultation.</p></section>
+    <div class="wrap guide-layout">
+        <nav class="page-index" aria-label="On this page">
+            <p class="page-index-title">On this page</p>
+            <ul><li><a href="#what-to-bring">What to bring</a></li><li><a href="#consultation-details">Consultation requests</a></li></ul>
+        </nav>
+        <div class="guide-content">
+    <section class="guide-section" id="what-to-bring">
+        <h2>What to bring</h2>
+        <div class="consultation-prep">
+            <article id="bring-question"><h3>Choosing a question</h3><p>Bring two candidate questions, your provisional answers and a note on what you have read.</p><a class="text-link" href="../../en/resources/choose-a-john-locke-question/index.html">Run the question test</a></article>
+            <article id="bring-draft"><h3>Preparing for draft feedback</h3><p>Bring the prompt, your latest outline or draft, and the deadline. Mark the claim or paragraph you are finding hardest to revise.</p><a class="text-link" href="../../en/services/index.html#feedback">See a sample margin note</a></article>
+            <article id="bring-coaching"><h3>Planning several meetings</h3><p>Bring a subject interest, a short sample of your writing and any school deadlines that affect your schedule.</p><a class="text-link" href="../../en/services/index.html#programme">Review the coaching milestones</a></article>
+            <article id="bring-submission"><h3>Checking a submission</h3><p>Have the cutoff in your time zone and your exported file to hand. Note which rule or file detail you want to check.</p><a class="text-link" href="../../en/dates-and-entry/index.html#checklist">Open the entry checklist</a></article>
+            <article id="bring-interview"><h3>Discussing an interview invitation</h3><p>Keep the invitation and your submitted essay nearby. Find a paragraph where you made an important decision about a source or objection.</p><a class="text-link" href="../../en/contest/index.html#judging">Review the argument checks</a></article>
         </div>
-        <aside class="contact-note">
-            <p class="eyebrow">Suggested next step</p><h2 id="recommendation" aria-live="polite">Try a practice question</h2>
-            <a id="recommendation-link" href="../../en/subjects/index.html#compare" class="text-link">See an example</a>
-            <h3>What to bring</h3>
-            <p>Bring two questions if you’re choosing a subject. If you have a draft, bring the prompt, your latest version and the deadline. Tell us which part has been hardest to revise.</p>
-        </aside>
     </section>
+    <section class="guide-section" id="consultation-details">
+        <h2>Consultation requests</h2>
+        <div class="consultation-layout" data-consultation>
+          <div class="consultation-form">
+          <p>Consultation requests are currently unavailable.</p>
+          </div>
+          <aside class="contact-note">
+              <p class="eyebrow">Suggested next step</p><h3 id="recommendation" aria-live="polite">Try a practice question</h3>
+              <a id="recommendation-link" href="../../en/subjects/index.html#compare" class="text-link">See an example</a>
+          </aside>
+        </div>
+    </section>
+    </div>
+    </div>
     </main>
     <footer class="footer">
         <div class="wrap foot-inner">
