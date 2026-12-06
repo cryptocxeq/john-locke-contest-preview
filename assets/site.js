@@ -36,7 +36,8 @@ if (sectionNav) {
     let frame;
     const update = () => {
         frame = undefined;
-        const threshold = sectionNav.getBoundingClientRect().bottom + 35;
+        const anchorOffset = Number.parseFloat(getComputedStyle(sections[0].target).scrollMarginTop);
+        const threshold = Math.max(sectionNav.getBoundingClientRect().bottom + 12, anchorOffset + 2);
         const current = sections.findLast(({ target }) => target.getBoundingClientRect().top <= threshold) ?? sections[0];
         if (selected === current) return;
         selected?.link.removeAttribute("aria-current");
