@@ -76,27 +76,26 @@ if (sectionNav) {
 const directory = document.querySelector("#subject-directory");
 if (directory) {
     const count = directory.querySelector("#subject-count");
-    const reset = directory.querySelector("#all-subjects");
+    const controls = directory.querySelector(".subject-controls");
     const subjects = [...directory.querySelectorAll("[data-subject]")];
     const subjectLinks = directory.querySelectorAll("[data-subject-link]");
     const update = (moveFocus = false) => {
         const target = subjects.find((subject) => `#${subject.id}` === location.hash);
         for (const subject of subjects) {
-            subject.hidden = Boolean(target && subject !== target);
+            subject.hidden = subject !== target;
         }
         for (const link of subjectLinks) {
             if (link.dataset.subjectLink === target?.id) link.setAttribute("aria-current", "location");
             else link.removeAttribute("aria-current");
         }
         const heading = target?.querySelector("h3");
-        count.textContent = heading ? `Showing ${heading.textContent}` : `${subjects.length} subjects`;
-        reset.hidden = !target;
+        count.textContent = heading ? `Showing ${heading.textContent}` : "";
+        controls.hidden = !target;
         if (moveFocus && heading) heading.focus({ preventScroll: true });
         if (moveFocus && location.hash === "#subject-directory") directory.querySelector("h2").focus({ preventScroll: true });
         const comparison = moveFocus && location.hash === "#compare" ? document.querySelector("#compare") : null;
         (target ?? comparison)?.scrollIntoView();
     };
-    count.hidden = false;
     window.addEventListener("hashchange", () => update(true));
     directory.querySelector(".subject-nav").addEventListener("click", (event) => {
         const current = event.target.closest('a[aria-current="location"]');
@@ -130,5 +129,20 @@ if (document.querySelector(".consultation-prep") && !location.hash) {
         }
         target.scrollIntoView();
     }
+}
+
+const enquiryCopy = document.querySelector("[data-copy-enquiry]");
+if (enquiryCopy && navigator.clipboard?.writeText) {
+    const template = document.querySelector("[data-enquiry-template]");
+    const status = document.querySelector("[data-copy-enquiry-status]");
+    enquiryCopy.hidden = false;
+    enquiryCopy.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(template.textContent.trim());
+            status.textContent = "Template copied.";
+        } catch {
+            status.textContent = "Select the message above to copy it.";
+        }
+    });
 }
 
